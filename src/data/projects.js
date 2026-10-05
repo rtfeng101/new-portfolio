@@ -347,26 +347,87 @@ export const projects = [
   },
 
   {
-  id: "fruit-fly",
-  title: "Fruit Fly Plays 2048",
-  date: "Sept 2026 - Present",
-  metadata: "Python • CUDA • Tailscale • Ubuntu • PPO",
-  thumbnail: "/images/projects/fruit_fly_thumbnail.png",
-  description:
-    "A fruit fly brain wired from the real FlyEM connectome, learning to play 2048 with PPO in PyTorch.",
-  sections: [
-      { 
-        type: "text", content: "A fruit fly brain wired from the real FlyEM connectome, learning to play 2048 with PPO in PyTorch. \
-        A critic read from its real dopamine neurons drives the learning, and a real-time GPU visualization shows signals travelling along real neuron wiring.\
-        Work in progress." 
+    id: "fruit-fly",
+    title: "FlyBrain 2048: A Real Fruit Fly Connectome Learns to Play 2048",
+    important: true,
+    date: "Sept 2026 – Present",
+    metadata: "Python • PyTorch • CUDA • Reinforcement Learning • NumPy • Pygame • neuPrint API",
+    thumbnail: "/images/projects/fruit_fly_thumbnail.png",
+    description:
+      "A reinforcement learning agent whose neural network is wired from the real fruit fly connectome, trained with PPO to play 2048, with a real-time visualizer of the brain thinking through each move.",
+    sections: [
+      {
+        type: "bullets",
+        heading: "Overview",
+        items: [
+          "Built a reinforcement learning agent that plays 2048 using a recurrent network wired from the real fruit fly connectome: 4,632 neurons and 585,890 connections pulled from the Janelia FlyEM male CNS dataset via the neuPrint API",
+          "Constrained the model to the biology: which neurons connect and whether each synapse excites or inhibits are fixed by the connectome, and only synapse strengths, time constants, biases, sensory input and motor readout are learned",
+          "Trained with PPO and generalized advantage estimation in PyTorch/CUDA over batches of 128 parallel games, using a critic that reads its value estimate only from the circuit's 64 real dopamine neurons",
+          "Reached a mean score of 11,900 over 200 evaluation games (~12× a random-move baseline), reaching the 1,024 tile in 56% of games",
+          "Built a real-time Pygame visualizer that draws every neuron's traced branches at its true position in the fly, with signals pulsing along the real wiring and gradient-based attribution showing why each move was chosen",
+          "Moved the 3D renderer to the GPU in PyTorch, drawing 13× more points (4M) at 3× the frame rate (48 to 15 ms per frame)"
+        ]
       },
+      {
+        type: "text",
+        content: "The question behind this project was simple: what happens if you take a real animal's wiring diagram and ask it to learn a task it never evolved for? \
+          This project was also heavily inspired by what others have done with the fruit fly's connectome. \
+          \n \
+          \n \
+          The network isn't a standard neural net with an invented architecture. Every neuron and connection comes from the fruit fly's nervous system. \
+          Board cells feed sensory neurons, signal spreads through 4,000 interneurons over 8 recurrent time steps of 'thinking', \
+          and the move is read from 64 descending neurons, the bottleneck that carries the fly's motor commands from its brain to its body. \
+          Training can make a synapse stronger or weaker, but it can never add a connection or turn an excitatory synapse inhibitory, \
+          because strengths are learned as positive multipliers on the connectome's synapse weights. \
+          For the critic, I used the circuit's real dopamine neurons. In the fly these are thought to signal reward-prediction errors, \
+          'that went better or worse than expected', which is the same signal PPO learns from. \
+          \n \
+          \n \
+          The most surprising result came from data augmentation. 2048 plays the same when the board is rotated or mirrored, \
+          so training on random rotations looked like free extra data. Instead, after the same 6,400 games, the fly averaged about 1,200 points with it and 2,600 without it. \
+          An earlier run's motor readout showed why: the fly had developed a favourite direction (right outweighed left about 2.5 to 1.5), \
+          pushing tiles into one corner, a classic 2048 strategy. Random rotation makes any fixed direction useless, \
+          so the fly would have had to learn a much harder strategy that works from any orientation. \
+          \n \
+          \n \
+          The visualizer turned out to be as much work as the model. The real neuron shapes add up to nearly 18 million skeleton segments, too many to redraw every frame on the CPU. \
+          The flat views are precomputed as sparse pixel-by-neuron matrices, so lighting up the whole brain is a single matrix multiply, \
+          and the rotating 3D view runs entirely in PyTorch on the GPU. \
+          \n \
+          \n \
+          The project is still in progress. The agent reaches the 1,024 tile in more than half its games, but the 2,048 tile in only 1% so far. \
+          Next I plan an ablation that freezes synapse strengths, to measure how much the raw wiring does on its own, \
+          and a shuffled-connectome control, to test whether real fly wiring learns faster than a random network with the same statistics. \
+          \n \
+          \n \
+          Along the way I learned to use Tailscale to connect my MacBook to my Windows laptop, so I could develop on the Mac and train on the laptop's GPU. \
+          Once the concept was proven, this cut training time dramatically, and setting it up was a fun side project. \
+          "
+      },
+      { type: "image-center", src: "/images/projects/fruit_fly_main.png", caption: "The fly brain playing 2048 in real time", large: true },
+            { type: "image-list", items: [
+        { src: "/images/projects/fruit_fly_front.png", caption: "Front view: activity spreading through the circuit",
+          text: "Every neuron is drawn at its real position using its traced branches, colored by role: sensory (blue), interneuron (grey), \
+            motor (orange) and dopamine (magenta). Over 8 time steps per move, activity spreads from sensory to motor neurons \
+            as the probability of each move builds up below." },
+        { src: "/images/projects/fruit_fly_top.png", caption: "Top view: signal paths along the real wiring",
+          text: "The 60 strongest connections at each time step glow, with pulses following the signal's real route: \
+            along the sending neuron's branches to the synapse, then along the receiving neuron's branches to its cell body." },
+        { src: "/images/projects/fruit_fly_side.png", caption: "Side view: why the fly chose this move",
+          text: "Each neuron's color shows how much it pushed the brain toward or away from its chosen move, \
+            computed as firing rate times the gradient of that move's log-probability." },
+        { src: "/images/projects/fruit_fly_3d.png", caption: "Rotating 3D view rendered on the GPU",
+          text: "The whole circuit turns in perspective, rendered in PyTorch on CUDA: \
+            4 million branch points at 15 ms per frame, compared with 300,000 points at 48 ms on the CPU." },
+      ] },
+      { type: "github", url: "https://github.com/rtfeng101/2048-fruit-fly" }
     ]
   },
 
   {
     id: "lead-radar",
     title: "Lead Radar: AI Sales Intelligence for Roofing",
-    important: false,
+    important: true,
     date: "Sept 2026",
     metadata: "Python • FastAPI • PostgreSQL • React • LLM Agents • OpenAI API • Playwright",
     thumbnail: "/images/projects/lead_radar_thumbnail.png",
