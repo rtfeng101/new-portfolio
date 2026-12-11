@@ -292,6 +292,12 @@
 }
 
 /* ── GitHub link ───────────────────────────────────────────────────────── */
+.github-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .github-link .mc-button {
   display: flex;
   align-items: center;
@@ -337,3 +343,83 @@
 [class*="experience-"] .detail-section.text-block {
   width: min(900px, 90vw);
 }
+/* ── FlyBrain demo (public/flybrain/) in the site's Minecraft look ───────── */
+/* Overrides live here, not in flybrain.css, so re-exporting the demo keeps them.
+   Selector specificity beats flybrain.css's dark-mode `:root:not(...) .fb`. */
+.flybrain-demo {
+  width: min(1100px, 94vw);
+}
+
+.detail-screen .detail-content .flybrain-demo .fb {
+  --fb-surface: rgba(0, 0, 0, 0.5);
+  --fb-text: #ffffff;
+  --fb-muted: #bdbdbd;
+  --fb-border: rgba(255, 255, 255, 0.08);
+  --fb-accent: #55ff55;
+  --fb-accent-text: #ffffff;
+  --fb-cell: #8b8b8b;
+  --fb-board: #c6c6c6;
+  --fb-bar: #c6c6c6;
+  --fb-scope: #0c0e13;
+  --fb-radius: 0;
+  --fb-font: "Minecraft", sans-serif;
+  --fb-mono: "Minecraft", monospace;
+}
+
+/* Pixel font has no bold; synthetic bold smears it. */
+.flybrain-demo .fb * { font-weight: normal !important; }
+
+.flybrain-demo .fb-panel,
+.flybrain-demo .fb-scope { border: 2px solid rgba(255, 255, 255, 0.08); }
+
+/* Board as an inventory grid: light frame, sunken slots */
+.flybrain-demo .fb-board {
+  border-top: 3px solid #ffffff;
+  border-left: 3px solid #ffffff;
+  border-right: 3px solid #555555;
+  border-bottom: 3px solid #555555;
+}
+.flybrain-demo .fb-tile {
+  border-radius: 0;
+  border-top: 3px solid #373737;
+  border-left: 3px solid #373737;
+  border-right: 3px solid #ffffff;
+  border-bottom: 3px solid #ffffff;
+}
+
+/* Buttons as .mc-button */
+.flybrain-demo .fb-btn,
+.flybrain-demo .fb-btn.fb-primary,
+.flybrain-demo .fb-speed {
+  background: #979797;
+  color: #ffffff;
+  border-radius: 0;
+  border-top: 3px solid #c6c6c6;
+  border-left: 3px solid #c6c6c6;
+  border-right: 3px solid #3d3d3d;
+  border-bottom: 3px solid #3d3d3d;
+  text-shadow: 2px 2px #000;
+}
+.flybrain-demo .fb-speed button { color: #ffffff; text-shadow: 2px 2px #000; }
+.flybrain-demo .fb-speed-label { border-color: #3d3d3d; }
+.flybrain-demo .fb-btn:hover:not(:disabled),
+.flybrain-demo .fb-speed button:hover:not(:disabled) { background: #8b8b8b; color: #ffff55; }
+.flybrain-demo .fb-btn:active:not(:disabled) { transform: translateY(2px); }
+.flybrain-demo .fb-btn:focus-visible,
+.flybrain-demo .fb-speed button:focus-visible { outline-color: #ffff55; }
+
+.flybrain-demo .fb-views,
+.flybrain-demo .fb-views button,
+.flybrain-demo .fb-move .fb-track,
+.flybrain-demo .fb-move .fb-fill { border-radius: 0; }
+.flybrain-demo .fb { text-align: left; }
+
+/* Play page: wrap the long intro to a few centered lines */
+.flybrain-play .detail-meta {
+  max-width: 60ch;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* "drag to turn" hint in the brain view's top-left instead of bottom-right */
+.flybrain-demo .fb-hint { top: 6px; left: 12px; right: auto; bottom: auto; }

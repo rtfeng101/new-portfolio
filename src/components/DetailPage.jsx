@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import githubIcon from "../assets/icons/github.png";
 import "../styles/DetailPage.css";
@@ -154,13 +155,40 @@ function PdfViewer({ src, header, caption, height = "800px" }) {
   );
 }
 
-function githubLink(url) {
+function GithubLink({ url, playUrl }) {
+  const navigate = useNavigate();
   return (
     <div className="github-link">
       <button className="mc-button" onClick={() => window.open(url, "_blank")}>
         <img src={githubIcon} alt="" className="github-icon" />
         View on GitHub
       </button>
+      {playUrl && (
+        <button className="mc-button" onClick={() => navigate(playUrl)}>
+          Play in Browser
+        </button>
+      )}
+    </div>
+  );
+}
+
+// Mounts the static FlyBrain demo from public/flybrain/ (kept out of the bundle so a re-export is a folder copy).
+function FlyBrainDemo() {
+  const ref = useRef(null);
+  useEffect(() => {
+    let alive = true;
+    // shortcut: the demo has no teardown, so its idle frame loop outlives the page until reload; fine for one demo page.
+    // A full URL in a variable, so Vite's dev server serves this public file as-is.
+    const src = new URL("/flybrain/flybrain-demo.js", location.origin).href;
+    import(/* @vite-ignore */ src).then(({ mountFlyBrain }) => {
+      if (alive) mountFlyBrain(ref.current);
+    });
+    return () => { alive = false; };
+  }, []);
+  return (
+    <div className="flybrain-demo">
+      <link rel="stylesheet" href="/flybrain/flybrain.css" />
+      <div ref={ref} />
     </div>
   );
 }
@@ -180,7 +208,8 @@ function Section(section) {
     case "text":          return <TextBlock {...section} />;
     case "bullets":       return <BulletList {...section} />;
     case "pdf": return <PdfViewer {...section} />;
-    case "github": return githubLink(section.url);
+    case "github": return <GithubLink {...section} />;
+    case "flybrain": return <FlyBrainDemo />;
     default:              return null;
   }
 }

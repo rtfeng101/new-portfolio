@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlyBrain 2048</title>
+  <meta name="description" content="A recurrent network wired from the real fruit fly connectome plays 2048 live in your browser.">
+  <link rel="stylesheet" href="flybrain.css">
+  <script>
+    // ?theme=light|dark forces a theme; ?embed hides the page text (for an iframe);
+    // ?view=front|top|side|3d picks the brain view to start on.
+    const q = new URLSearchParams(location.search);
+    if (q.get("theme")) document.documentElement.dataset.theme = q.get("theme");
+    if (q.has("embed")) document.documentElement.classList.add("embed");
+  </script>
+  <style>
+    :root { --page-bg: #f7f6f2; --page-text: #1d1f24; --page-muted: #676c76; color-scheme: light; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --page-bg: #0f1115; --page-text: #e7e9ee; --page-muted: #9199a6; color-scheme: dark; }
+    }
+    :root[data-theme="dark"] { --page-bg: #0f1115; --page-text: #e7e9ee; --page-muted: #9199a6; color-scheme: dark; }
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--page-text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main { max-width: 1080px; margin: 0 auto; padding: 32px 16px 48px; }
+    header h1 { font-size: clamp(26px, 4vw, 34px); margin: 0 0 6px; letter-spacing: -0.01em; }
+    header p { margin: 0 0 22px; color: var(--page-muted); max-width: 70ch; line-height: 1.5; }
+    .about { margin-top: 28px; color: var(--page-muted); max-width: 72ch; line-height: 1.6; font-size: 15px; }
+    .about h2 { color: var(--page-text); font-size: 17px; margin: 0 0 6px; }
+    html.embed body { background: transparent; }
+    html.embed main { padding: 0; max-width: none; }
+    html.embed header, html.embed .about { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>FlyBrain 2048</h1>
+      <p>A network wired from the real fruit fly connectome, playing 2048 live in your browser.
+        Each dot is a real neuron at its cell body in the fly's brain and nerve cord; watch them
+        light up as it thinks about every move, from the front, top, side or in 3D.</p>
+    </header>
+
+    <div id="flybrain"></div>
+
+    <section class="about">
+      <h2>How it works</h2>
+      <p>The network is a 4,632-neuron sub-circuit of the male fruit fly central nervous system
+        (Janelia FlyEM male CNS connectome). Which neuron connects to which, and whether each
+        connection excites or inhibits, come straight from the connectome and never change;
+        training with PPO only tuned connection strengths, the input layer and the readout. The
+        board feeds into 512 neurons, activity spreads for 8 recurrent steps, and 64 descending
+        neurons, the fly's motor command neurons, vote on the move. A critic reads the 64
+        dopamine neurons to predict how much reward is still to come. Hover over a neuron to see
+        its cell type.</p>
+    </section>
+  </main>
+
+  <script type="module">
+    import { mountFlyBrain } from "./flybrain-demo.js";
+    const view = new URLSearchParams(location.search).get("view") || undefined;
+    mountFlyBrain(document.getElementById("flybrain"), { view });
+  </script>
+</body>
+</html>

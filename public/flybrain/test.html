@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlyBrain Tests</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; margin: 24px 16px; background: Canvas; color: CanvasText; }
+    .pass { color: #1a9a50; } .fail { color: #d33; font-weight: bold; }
+    pre { white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>FlyBrain JS vs PyTorch</h1>
+  <p>Checks the browser model and game engine against outputs saved by
+    <code>python -m flybrain2048 export</code> (golden.json).</p>
+  <pre id="out">running…</pre>
+  <script type="module">
+    import { loadFlyBrain } from "./flybrain-model.js";
+    import { slide, validMoves, Game2048 } from "./game2048.js";
+
+    const out = document.getElementById("out");
+    const lines = [];
+    const log = (s, cls) => { lines.push(cls ? `<span class="${cls}">${s}</span>` : s); out.innerHTML = lines.join("\n"); };
+    try {
+      const [brain, golden] = await Promise.all([loadFlyBrain("./"), fetch("golden.json").then((r) => r.json())]);
+      let fails = 0, maxLogit = 0, maxValue = 0, moveOk = 0, slideOk = 0, validOk = 0;
+      for (const c of golden.cases) {
+        const t = brain.think(c.board, c.valid);
+        const dl = Math.max(...t.logits.at(-1).map((x, a) => Math.abs(x - c.logits[a])));
+        maxLogit = Math.max(maxLogit, dl);
+        maxValue = Math.max(maxValue, Math.abs(t.value - c.value));
+        moveOk += t.move === c.move;
+        const v = validMoves(c.board);
+        validOk += v.every((x, a) => x === c.valid[a]);
+        slideOk += c.slides.every((s, a) => {
+          const r = slide(c.board, a);
+          return r.gained === s.gained && r.board.every((x, i) => x === s.board[i]);
+        });
+      }
+      const n = golden.cases.length;
+      const check = (ok, msg) => { if (!ok) fails++; log(`${ok ? "PASS" : "FAIL"}  ${msg}`, ok ? "pass" : "fail"); };
+      check(moveOk === n, `chosen move matches PyTorch: ${moveOk}/${n}`);
+      check(maxLogit < 1e-3, `max |logit difference|: ${maxLogit.toExponential(2)} (tolerance 1e-3)`);
+      check(maxValue < 1e-3, `max |critic value difference|: ${maxValue.toExponential(2)} (tolerance 1e-3)`);
+      check(validOk === n, `valid-move masks match game.py: ${validOk}/${n}`);
+      check(slideOk === n, `slides (all 4 moves) match game.py: ${slideOk}/${n}`);
+
+      // Speed, and a full game to make sure nothing breaks over a long run.
+      const g = new Game2048();
+      const t0 = performance.now();
+      while (!g.done && g.moves < 5000) g.step(brain.think(g.board, g.valid).move);
+      const ms = (performance.now() - t0) / Math.max(1, g.moves);
+      log(`\nfull game: ${g.score} points, best tile ${g.maxTile}, ${g.moves} moves, ${ms.toFixed(1)} ms per move`);
+      log(fails ? `\n${fails} check(s) failed` : "\nall checks passed", fails ? "fail" : "pass");
+    } catch (e) {
+      log(`ERROR: ${e.message}`, "fail");
+      throw e;
+    }
+  </script>
+</body>
+</html>

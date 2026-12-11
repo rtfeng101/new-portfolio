@@ -420,7 +420,7 @@ export const projects = [
           text: "The whole circuit turns in perspective, rendered in PyTorch on CUDA: \
             4 million branch points at 15 ms per frame, compared with 300,000 points at 48 ms on the CPU." },
       ] },
-      { type: "github", url: "https://github.com/rtfeng101/2048-fruit-fly" }
+      { type: "github", url: "https://github.com/rtfeng101/2048-fruit-fly", playUrl: "/projects/fruit-fly/play" }
     ]
   },
 
@@ -463,7 +463,7 @@ export const projects = [
           So the system treats 'searched and found nothing' differently from 'couldn't search this area', and uses permit counts only as a lower bound on how busy a contractor is. \
           \n \
           \n \
-          [Add a personal note here: what the project was for, what you learned, or what surprised you.]"
+          One new tech that I used was Playwright for scraping, which I had never tried before."
       },
       { type: "image-list", items: [
         { src: "/images/projects/lead_radar_ui.png", caption: "Ranked leads and the detail panel",
@@ -529,4 +529,26 @@ export const projects = [
       { type: "github", url: "https://github.com/rtfeng101/logistic-mcp" }
     ] 
   },
+
+  {
+    id: "3ds-sudoku",
+    title: "Sudoku for the Nintendo 3DS",
+    important: false,
+    date: "Nov 2026 - Present",
+    metadata: "C • devkitPro • libctru • citro2d",
+    thumbnail: "/images/projects/3ds_sudoku_thumbnail.png",
+    description:
+      "A homebrew sudoku game for the 3DS system, with the full board on the top screen and touch controls on the bottom.",
+    sections: [
+      {
+        type: "text",
+        content: "I dug up my old 2DS and modded it to give it a new life. I wanted to look for a clean sudoku app, but couldn't find one. So I decided to make my own.\
+        So, I started this project to learn about 3DS homebrew development and to make a sudoku game for the system that I actually liked using.\
+        This project is still in progress so no screenshots yet, but I will add them once I have a working version, but the github is public."
+      },
+      { type: "github", url: "https://github.com/rtfeng101/3dsudoku"
+      }
+    ]
+  },
+
 ];

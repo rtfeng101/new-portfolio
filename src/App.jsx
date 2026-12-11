@@ -8,6 +8,7 @@ import Contact from "./pages/Contact";
 import Resume from "./pages/Resume";
 
 import ProjectDetail from "./pages/ProjectDetail";
+import FlyBrainPlay from "./pages/FlyBrainPlay";
 import SkillDetail from "./pages/SkillDetail";
 import ExperienceDetail from "./pages/ExperienceDetail";
 
@@ -24,6 +25,7 @@ export default function App() {
 
         <Route path="/projects" element={<Projects />} />
         <Route path="/projects/:id" element={<ProjectDetail />} />
+        <Route path="/projects/fruit-fly/play" element={<FlyBrainPlay />} />
         <Route path="/about" element={<About />} />
         <Route path="/experiences" element={<Experiences />} />
         <Route path="/experiences/:id" element={<ExperienceDetail />} />
