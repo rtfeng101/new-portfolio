@@ -6,51 +6,52 @@ export const experiences = [
     important: true,
     date: "Jan 2026 - Present",
     metadata:
-      "React • CSS • Node.js • Python • Opensearch • Docker",
+      "Next.js • React • TypeScript • Python • FastAPI • OpenSearch • PostgreSQL • OpenLDAP • AWS S3 • Docker",
 
     thumbnail: "./images/experiences/sos_logo.jpg",
 
     description:
-      "Software engineer at SoS, building search and analytics solutions for clients.",
-    
+      "Building full-stack apps for KARA, Invisible Children's research and policy platform on child neglect.",
+
     sections: [
-      { 
-        type: "bullets", 
-        heading: "Overview", 
+      {
+        type: "bullets",
+        heading: "Overview",
         items: [
-          "Serve as the primary point of contact between Seeds of Success and Invisible Children's (KARA) development team, coordinating directly with their lead developer to align on technical decisions and accelerate full-stack feature delivery", 
-          "Collaborated with KARA's lead developer on architecture decisions including component structure and routing to ensure a scalable, maintainable codebase",
-          "Built full-stack research document retrieval features using OpenSearch, including API endpoints and a Jupyter notebook integration for efficient data access by policymakers and researchers",
-          "Developed internal context-management systems to maintain live organizational knowledge, reducing LLM token usage and improving response quality",
-        ] 
+          "Spearheaded 3 full-stack apps for KARA, Invisible Children's research and policy platform on child neglect, as 1 of 2 developers",
+          "Engineered an OpenSearch-powered document search (Next.js, TypeScript, FastAPI) with full-text queries and detailed filters (location, time period, sensitivity and topic tags), giving researchers and policymakers precise access to child neglect studies",
+          "Architected a staged PDF upload pipeline that saves drafts in PostgreSQL, moves files to S3 through presigned URLs (boto3), and holds documents for admin review before indexing them in OpenSearch",
+          "Implemented 3-tier role-based access control in an OpenLDAP-backed user and project directory, with an interface built for both small research teams and large university classes",
+          "Established the frontend architecture, coding standards and data schemas that let the team grow from 2 to 4 engineers",
+        ]
       },
       { type: "image-grid", images: [
         { src: "/images/experiences/sos_logo.jpg", caption: "Seeds of Success" },
-        { src: "/images/experiences/kara_logo.jpg", caption: "Invisible Children Kids at Risk Action" },
+        { src: "/images/experiences/kara_logo.jpg", caption: "Invisible Children: Kids at Risk Action (KARA)" },
       ]},
-      { type: "text", 
-        content: "Seeds of Success is a nonprofit that I volunteer with to build full stack applications for a client, InvisibleChildren KARA.\
-          I also have minor roles in managing the development workflow and researching how AI can be integrated into our information systems, but mostly I work with KARA.\
-          Seeds of Success is focused on providing advocacy and services to nonprofits aiming to help underserved communities with integrity.\
-          KARA is a division of Invisible Children that focuses on providing support and resources to people, policies, and programs that improve the lives of abused and neglected children.\
+      { type: "text",
+        content: "Seeds of Success is a nonprofit that provides advocacy and technical services to nonprofits serving underserved communities.\
+          I volunteer there as a software engineer, and most of my work is for our client KARA (Kids at Risk Action), a division of Invisible Children that supports the people, policies, and programs improving the lives of abused and neglected children.\
+          I also help manage our development workflow and research how AI can fit into our information systems.\
           \n \
           \n \
-          Over the past couple of months, I've developed a tool with the lead developer at KARA. \
-          This tool aims to serve policy makers by aggregating research documents from an OpenSearch database and providing a user-friendly yet informational interface for accessing this information.\
-          I owned most of the development responsibilities for this project and designed the overall architecture in collaboration.\
-          I used React, CSS, and node.js with server-side rendering for the Frontend with standard CRUD calls. I used Python for the backend and OpenSearch and Docker for the database. \
-          I learned a lot about how to build *proper* full stack applications.\
-          Specifically, what an industry-standard backend looks like and how to create maintainable and debt-minimal code that is scalable and performant.\
+          KARA is a platform that helps researchers, data scientists, students, professors, and policymakers study child neglect and shape policy around it.\
+          For most of my time on the project, the dev team was just me and KARA's lead developer, and I built three full-stack apps on the platform starting from a bare skeleton codebase.\
+          Insight Search lets users find child neglect research through full-text search and detailed filters like location, time period, sensitivity, and topic tags, all powered by OpenSearch.\
+          Insight Upload guides users through uploading a PDF and describing it in detail. Drafts are saved in PostgreSQL, files move to S3 through presigned URLs, and admins review each document before it's indexed for search.\
+          Directory lets users look up people and projects, like a research group or a professor's class, with separate permissions for admins, team leads, and regular users.\
+          My favorite challenge there was designing an interface that works just as well for a five-person research team as it does for a large university class.\
           \n \
           \n \
-          Over the next few weeks, I will be both polishing the research document retrieval tool. \
-          I will also be creating a database retrieval tool aimed at data scientists to easily code and create analytics for policymakers. \
-          This will have similar features to the research document retrieval tool as well as easy-access jupyter images and embedded Web IDEs down the line.\
-          Adding on, I'll also create a user and admin portal to control user account tags/flags to compliment these two tools.\
+          All three apps use Next.js, React, and TypeScript on the frontend and Python with FastAPI on the backend, with sign-in handled by our own identity provider built on Node.js.\
+          I also set the frontend architecture and coding standards, designed the LDAP and OpenSearch schemas, and set up the backend containers, which made it much easier for the team to grow from 2 to 4 engineers.\
+          Before a designer joined, I handled the UI/UX myself through demos.\
+          Building KARA taught me what a production-grade full-stack app really looks like: how to structure a backend, and how to write code that stays maintainable, scalable, and low on tech debt as a team grows.\
           \n \
           \n \
-          I'm really excited to show these full-stack apps off once they are fully launched. \
-          I'll be able to put metrics and links to all of those once they are, so sit tight!"
+          Next up is dataset search for data scientists, with the same detailed filtering as Insight Search and, down the line, Jupyter integration and embedded web IDEs.\
+          Project members will also be able to see the documents and datasets tied to their projects.\
+          KARA is launching with university partners across the U.S., and I'll add metrics and links once it's live, so stay tuned!"
       },
     ]
   },
