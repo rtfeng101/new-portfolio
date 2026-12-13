@@ -350,7 +350,7 @@ export const projects = [
     id: "fruit-fly",
     title: "FlyBrain 2048: A Real Fruit Fly Connectome Learns to Play 2048",
     important: true,
-    date: "Sept 2026 – Present",
+    date: "Sept 2026 – Dec 2026",
     metadata: "Python • PyTorch • CUDA • Reinforcement Learning • NumPy • Pygame • neuPrint API",
     thumbnail: "/images/projects/fruit_fly_thumbnail.png",
     description:
