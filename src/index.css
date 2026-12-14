@@ -99,12 +99,8 @@ h1 {
 
 h2 {
   margin: 0 0 8px;
-  font-size: 32px;
+  font-size: 1.75rem; /* rem: steps 28px -> 31.5px at 1024px along with the rest of the text */
   line-height: 118%;
-
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
 }
 
 p {

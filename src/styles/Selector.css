@@ -30,7 +30,7 @@
 
 /* ─── Search input ─────────────────────────────────────────────────────── */
 .selector-search {
-  width: 650px;
+  width: min(650px, 90vw);
   height: 60px;
   font-size: 25px;
   margin-bottom: 20px;
@@ -153,6 +153,7 @@
 /* ─── Action buttons ───────────────────────────────────────────────────── */
 .selector-buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   margin: 20px 0;
   justify-content: center;
@@ -163,14 +164,29 @@
   cursor: not-allowed;
 }
 
+/* Side by side while they fit; once they wrap, each fills its row (the list shrinks to make room). */
 .selector-buttons .mc-button {
   width: auto;
   padding: 0 32px;
   padding-bottom: 4px;
+  flex-grow: 1;
+  max-width: min(300px, 90vw);
 }
 
 .selector-buttons .mc-button:hover {
   background: #8b8b8b;
   color: #ffff55;
+}
+
+/* ─── Small screens ────────────────────────────────────────────────────── */
+@media (max-width: 720px) {
+  /* 32px still fits the 24px scrollbar thumb, which sits at the rows' right edge */
+  .selector-entry {
+    margin: 0 32px;
+  }
+
+  .selector-title {
+    line-height: 1.2; /* "Select Experience" wraps on ~280px screens; the inherited ~23px line-height makes its lines collide */
+  }
 }
 

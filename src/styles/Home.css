@@ -11,14 +11,11 @@
 
 .minecraft-menu {
   position: fixed;
+  inset: 0; /* not 100vw/100vh: on phones 100vh runs under the browser toolbar and hides the bottom bar */
 
-  top: 0;
-  left: 0;
-
-  width: 100vw;
-  height: 100vh;
-
-  overflow: hidden;
+  /* short windows (landscape phones, 1366×768 laptops) scroll instead of cutting off the buttons */
+  overflow-x: hidden;
+  overflow-y: auto;
 
   font-family: "Minecraft", monospace;
 }
@@ -34,6 +31,7 @@
   align-items: center;
   
   padding-top: 50px;
+  min-height: 100%; /* lets the bottom bar sit at the bottom of tall windows */
 }
 
 .logo-section {
@@ -44,7 +42,8 @@
 }
 
 .logo-section img {
-  width: 60vw;
+  /* 60vw on big screens; on smaller ones it stops at the 600px button width, or 90% of a phone screen */
+  width: max(60vw, min(90vw, 600px));
   height: auto;
 }
 
@@ -52,12 +51,13 @@
 .splash-text {
   position: absolute;
 
-  right: -10%;
+  /* hangs 10% past the logo, but stays clear of the screen edge (and a desktop scrollbar) so the pulse isn't cut off */
+  right: max(-10%, calc(32px - (100vw - 100%) / 2));
   top: 30%;
 
   color: #ffff55;
 
-  font-size: 1.3rem;
+  font-size: clamp(0.8rem, 3.6vw, 1.3rem);
 
   transform: rotate(-15deg);
 
@@ -135,18 +135,20 @@
   flex: 1;
 }
 
+/* In the flow, not absolute: pushed to the bottom when there's room, below the buttons when there isn't. */
 .bottom-bar {
-  position: absolute;
+  margin-top: auto;
+  align-self: stretch;
 
-  left: 0;
-  right: 0;
-  bottom: 15px;
-
-  padding: 0 15px;
+  padding: 24px 15px 15px;
 
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
+  /* on phones the copyright drops to its own line instead of both texts wrapping into narrow columns */
+  flex-wrap: wrap;
+  column-gap: 24px;
+  text-align: left; /* #root centers all text */
 
   color: white;
 
@@ -167,7 +169,7 @@
 }
 
 .disclaimer {
-  font-size: 0.65rem;
+  font-size: min(0.65rem, 3.3vw); /* shrinks a little below ~315px wide so it stays on one line */
   opacity: 0.7;
   color: white;
   text-shadow: 1px 1px black;
@@ -177,8 +179,15 @@
   .button-group {
     width: 95%;
   }
+}
 
-  .splash-text {
-    display: none;
+/* From 1280px the corner texts can't reach the centered 600px buttons, so pin the bar to the bottom edge as before. */
+@media (min-width: 1280px) {
+  .bottom-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 15px;
+    padding: 0 15px;
   }
 }

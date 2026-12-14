@@ -12,8 +12,15 @@
 
 .resume-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
+}
+
+/* Side by side while they fit; once they wrap, each fills its row up to 300px. */
+.resume-actions .mc-button {
+  flex-grow: 1;
+  max-width: 300px;
 }
 
 .resume-download {
@@ -39,4 +46,10 @@
   padding: 0 24px;
   height: 58px;
   /* Add your own edits below */
+}
+
+@media (max-width: 720px) {
+  .resume-iframe {
+    width: 85vw;
+  }
 }
