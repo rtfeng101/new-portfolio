@@ -2,6 +2,11 @@
   justify-content: space-between;
 }
 
+/* On ~280px screens the icon gives up width, so long words neither break nor push the signal bars off the row */
+.skill-entry .world-thumb {
+  min-width: 0;
+}
+
 .skill-ping {
   width: 26px;
   height: 26px;

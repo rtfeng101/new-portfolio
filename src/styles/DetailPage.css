@@ -8,7 +8,7 @@
   flex-direction: column;
   align-items: center;
 
-  padding: 30px 20px 60px;
+  padding: 30px min(20px, 5vw) 60px; /* 5vw: on phones 20px + 90vw-wide content is wider than the screen */
 
   color: white;
   font-family: "Minecraft", sans-serif;
@@ -28,6 +28,7 @@
 
 .detail-title {
   font-size: 2rem;
+  line-height: 1.2; /* the inherited line-height is a fixed ~23px, so long titles' wrapped lines collide */
   font-family: "Minecraft", sans-serif;
   text-shadow: 3px 3px black;
   margin-bottom: 6px;
@@ -295,12 +296,17 @@
 .github-link {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
 }
 
+/* Side by side while they fit; once they wrap, each fills its row up to the Back button's width. */
 .github-link .mc-button {
+  flex-grow: 1;
+  max-width: 300px;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   padding: 12px 24px;
 }
@@ -321,7 +327,7 @@
 }
 
 .detail-footer .mc-button {
-  width: 300px;
+  width: min(300px, 90vw);
 }
 
 
@@ -423,3 +429,35 @@
 
 /* "drag to turn" hint in the brain view's top-left instead of bottom-right */
 .flybrain-demo .fb-hint { top: 6px; left: 12px; right: auto; bottom: auto; }
+
+/* ── Small screens ──────────────────────────────────────────────────────── */
+/* Below 720px a 330px image frame leaves the text beside it no room, so stack. */
+@media (max-width: 720px) {
+  .detail-section.image-left,
+  .image-list-row,
+  .image-list-row:nth-child(even),
+  .photo-list-item,
+  .detail-section.two-column-text {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* image-right has its text first in the markup; reverse so the image stays on top */
+  .detail-section.image-right {
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+
+  /* the fixed 250px images become a maximum */
+  .frame-col .item-frame,
+  .detail-section.image-grid .item-frame {
+    max-width: 100%;
+  }
+
+  .frame-col .item-frame img,
+  .detail-section.image-grid .item-frame img {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+}

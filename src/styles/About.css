@@ -89,3 +89,34 @@
   font-size: 24px;
 }
 
+/* ── Small screens (rows stack via DetailPage.css) ─────────────────────── */
+@media (max-width: 720px) {
+  .about-hero {
+    flex-direction: column;
+  }
+
+  .about-hero-frame {
+    width: 200px;
+    height: 200px;
+  }
+
+  /* the slot art's border scales with the frame; less padding keeps the photo's inner rim like the larger frames */
+  .about-hero-frame .item-frame {
+    padding: 28px;
+  }
+
+  .about-hero-name {
+    line-height: 1.2; /* the name can wrap here; the inherited ~23px line-height makes its lines collide */
+  }
+
+  .about-photo-list .photo-list-frame .item-frame {
+    max-width: 100%;
+  }
+
+  .about-photo-list .photo-list-frame .item-frame img {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+

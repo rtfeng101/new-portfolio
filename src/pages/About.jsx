@@ -20,8 +20,10 @@ function TextBlock({ text }) {
 function Hero({ photo, name, tagline, subtext }) {
   return (
     <div className="about-hero">
-      <div className="item-frame about-hero-frame">
-        <img src={photo} alt={name} />
+      <div className="about-hero-frame">
+        <div className="item-frame">
+          <img src={photo} alt={name} />
+        </div>
       </div>
       <div className="about-hero-text">
         <h1 className="about-hero-name">{name}</h1>

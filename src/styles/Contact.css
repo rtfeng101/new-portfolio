@@ -49,3 +49,10 @@
   padding: 0 24px;
   height: 58px;
 }
+
+/* The three buttons need ~660px to share a row; below that, an equal-width column instead of wrapping 2 + 1. */
+@media (max-width: 680px) {
+  .contact-buttons-section {
+    flex-direction: column;
+  }
+}
