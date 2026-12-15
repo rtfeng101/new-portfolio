@@ -81,6 +81,13 @@
   height: 90%;
 }
 
+/* portrait 3DS screenshots: show the whole screen inside the square frame, letterboxed in black */
+/* shortcut: matched by filename; switch to a per-section flag if other projects need this */
+.item-frame img[src*="/sudoku_"] {
+  object-fit: contain;
+  background: #000;
+}
+
 .frame-caption {
   color: #bdbdbd;
   font-size: 0.8rem;

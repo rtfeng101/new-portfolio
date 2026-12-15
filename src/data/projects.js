@@ -534,20 +534,30 @@ export const projects = [
     id: "3ds-sudoku",
     title: "Sudoku for the Nintendo 3DS",
     important: false,
-    date: "Nov 2026 - Present",
+    date: "Nov 2026 - Dec 2026",
     metadata: "C • devkitPro • libctru • citro2d",
     thumbnail: "/images/projects/3ds_sudoku_thumbnail.png",
     description:
-      "A homebrew sudoku game for the 3DS system, with the full board on the top screen and touch controls on the bottom.",
+      "A homebrew sudoku game for the 3DS system, with the full board on the top screen, touch controls on the bottom, and new puzzles made right on the console.",
     sections: [
       {
         type: "text",
         content: "I dug up my old 2DS and modded it to give it a new life. I wanted to look for a clean sudoku app, but couldn't find one. So I decided to make my own.\
-        So, I started this project to learn about 3DS homebrew development and to make a sudoku game for the system that I actually liked using.\
-        This project is still in progress so no screenshots yet, but I will add them once I have a working version, but the github is public."
+        I started this project to learn about 3DS homebrew development and to make a sudoku game for the system that I actually liked using."
       },
-      { type: "github", url: "https://github.com/rtfeng101/3dsudoku"
-      }
+      { type: "image-center", src: "/images/projects/sudoku_main.png", caption: "Home screen with a saved Medium game ready to continue" },
+      { type: "image-list", items: [
+        { src: "/images/projects/sudoku_medium.png", caption: "Mid-game on Medium, taking pencil notes",
+          text: "The top screen shows the whole board, and the bottom screen zooms in on the 3x3 box you're working in, with a number pad, a pen/pencil switch for notes, and an eraser. \
+            If a number repeats in a row, column or box it turns red, and once a row, column or box is filled in correctly it locks in so you can't mess it up later. There's a timer too." },
+        { src: "/images/projects/sudoku_solved.png", caption: "A solved Easy puzzle",
+          text: "Puzzles aren't hardcoded. The game makes a new one every time you pick Easy, Medium or Hard, and every puzzle has exactly one answer. \
+            Easy only needs the basics, while Hard makes you actually use your pencil notes." },
+        { src: "/images/projects/sudoku_history.png", caption: "Solve history",
+          text: "If you quit halfway, you can pick the puzzle back up from the home screen. \
+            Every solve gets saved with its difficulty, time and date, and you can replay any of them from the history." },
+      ] },
+      { type: "github", url: "https://github.com/rtfeng101/3dsudoku" }
     ]
   },
 
