@@ -13,6 +13,7 @@ import SkillDetail from "./pages/SkillDetail";
 import ExperienceDetail from "./pages/ExperienceDetail";
 
 import Panorama from "./components/Panorama";
+import SelectionInvert from "./components/SelectionInvert";
 
 
 export default function App() {
@@ -34,7 +35,8 @@ export default function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/resume" element={<Resume />} />
         </Routes>
-        
+        <SelectionInvert />
+
     </>
   );
 }

@@ -163,6 +163,32 @@ code {
 }
 
 /* ---------- Misc ---------- */
+/* Native highlight hidden; SelectionInvert draws a real inversion instead. */
+::selection {
+  background: transparent;
+}
+
+/* Input selections aren't exposed as DOM ranges, so they keep a flat swap. */
+input::selection,
+textarea::selection {
+  background: #fff;
+  color: #000;
+  text-shadow: none;
+}
+
+.selection-invert {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  mix-blend-mode: difference; /* white over anything = its inverse; overlaps stay single-inverted */
+}
+
+.selection-invert > div {
+  position: absolute;
+  background: #fff;
+}
+
 img,
 canvas {
   -webkit-user-drag: none;
