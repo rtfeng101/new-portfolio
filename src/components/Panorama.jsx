@@ -1,16 +1,20 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-export default function Panorama() {
+const FOV = 75;
+const BASE_PITCH = Math.atan2(-1, 10); // the menu's slight downward tilt
+
+export default function Panorama({ interactive = false }) {
   const mountRef = useRef(null);
-  
+  const look = useRef({ yaw: 0, pitch: BASE_PITCH, pointer: null, free: false });
+
   useEffect(() => {
     const container = mountRef.current;
 
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(
-      75,
+      FOV,
       window.innerWidth / window.innerHeight,
       0.1,
       1000
@@ -41,23 +45,25 @@ export default function Panorama() {
     scene.background = skybox;
 
     const clock = new THREE.Clock();
+    let frameId;
     let last = 0;
     const fps = 60;
     const interval = 1000/fps;
 
     const animate = (time) => {
-      requestAnimationFrame(animate);
+      frameId = requestAnimationFrame(animate);
         
         if(time - last < interval) return;
         last = time;
-        const elapsed = clock.getElapsedTime();
-        
+        const dt = clock.getDelta();
+        const v = look.current;
+
         /* Speed adjustment */
-        camera.lookAt(
-            Math.sin(elapsed * 0.125) * 10,
-            -1,
-            Math.cos(elapsed * 0.125) * 10
-        );
+        if (v.pointer === null) v.yaw += dt * 0.125; // held still while dragged
+        if (!v.free) v.pitch += (BASE_PITCH - v.pitch) * 0.05; // ease back to the menu angle
+
+        const c = Math.cos(v.pitch);
+        camera.lookAt(Math.sin(v.yaw) * c, Math.sin(v.pitch), Math.cos(v.yaw) * c);
 
         renderer.render(scene, camera);
     };
@@ -87,5 +93,43 @@ export default function Panorama() {
     };
   }, []);
 
-  return <div className="panorama-three" ref={mountRef} />;
+  // Drag listens on window: the page above covers this canvas, so it never gets the pointer itself.
+  useEffect(() => {
+    const v = look.current;
+    v.free = interactive;
+    if (!interactive) return;
+
+    let x, y;
+    const down = (e) => {
+      if (v.pointer !== null || e.target.closest("button")) return;
+      v.pointer = e.pointerId;
+      x = e.clientX;
+      y = e.clientY;
+    };
+    const move = (e) => {
+      if (e.pointerId !== v.pointer) return;
+      const k = (FOV * Math.PI) / 180 / window.innerHeight; // the sky follows the pointer ~1:1
+      v.yaw += (e.clientX - x) * k;
+      v.pitch = Math.max(-1.5, Math.min(1.5, v.pitch + (e.clientY - y) * k));
+      x = e.clientX;
+      y = e.clientY;
+    };
+    const up = (e) => {
+      if (!e || e.pointerId === v.pointer) v.pointer = null;
+    };
+
+    window.addEventListener("pointerdown", down);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+    return () => {
+      up();
+      window.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+    };
+  }, [interactive]);
+
+  return <div className={`panorama-three${interactive ? " interactive" : ""}`} ref={mountRef} />;
 }

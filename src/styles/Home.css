@@ -135,6 +135,57 @@
   flex: 1;
 }
 
+.bottom-buttons .square {
+  flex: 0 0 58px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.bottom-buttons .square img {
+  width: 36px; /* 3× the 12px icon: whole multiples keep the pixels square */
+  image-rendering: pixelated;
+}
+
+/* Panorama view: the menu fades out and the empty page becomes the drag surface (Panorama.jsx does the drag). */
+.menu-container,
+.panorama-controls {
+  transition: opacity 0.4s;
+}
+
+.minecraft-menu.viewing {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none; /* touch drags turn the view instead of scrolling the page */
+  user-select: none;
+}
+
+.minecraft-menu.viewing:active {
+  cursor: grabbing;
+}
+
+.minecraft-menu.viewing .menu-container,
+.minecraft-menu:not(.viewing) .panorama-controls {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.panorama-controls {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+
+  width: min(300px, 90vw);
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  color: white;
+  text-shadow: 2px 2px black;
+}
+
 /* In the flow, not absolute: pushed to the bottom when there's room, below the buttons when there isn't. */
 .bottom-bar {
   margin-top: auto;

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Projects from "./pages/Projects";
@@ -17,11 +18,13 @@ import SelectionInvert from "./components/SelectionInvert";
 
 
 export default function App() {
+  const [viewingPanorama, setViewingPanorama] = useState(false);
+
   return (
     <>
-        <Panorama />
+        <Panorama interactive={viewingPanorama} />
         <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Home viewing={viewingPanorama} setViewing={setViewingPanorama} />} />
 
 
         <Route path="/projects" element={<Projects />} />

@@ -1,8 +1,8 @@
-import ping1 from "../assets/ping_1.png";
-import ping2 from "../assets/ping_2.png";
-import ping3 from "../assets/ping_3.png";
-import ping4 from "../assets/ping_4.png";
-import ping5 from "../assets/ping_5.png";
+import ping1 from "../assets/icons/ping_1.png";
+import ping2 from "../assets/icons/ping_2.png";
+import ping3 from "../assets/icons/ping_3.png";
+import ping4 from "../assets/icons/ping_4.png";
+import ping5 from "../assets/icons/ping_5.png";
 import { getRelatedItems } from "../data/skillRelations";
 
 
